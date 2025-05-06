@@ -130,7 +130,7 @@ const homeTeam = { ...getTeam("home") }
 
 const allPlayers = { ...awayTeam.players, ...homeTeam.players }
 
-const getPlayerObj = (playerName) => {
+const playerStats = (playerName) => {
     return allPlayers[playerName]
 }
 
@@ -139,11 +139,11 @@ const getPlayerAttribute = (attribute, playerObj) => {
 }
 
 const numPointsScored = (playerName) => {
-    return getPlayerAttribute("points", getPlayerObj(playerName))
+    return getPlayerAttribute("points", playerStats(playerName))
 }
 
 const shoeSize = (playerName) => {
-    return getPlayerAttribute("shoe", getPlayerObj(playerName))
+    return getPlayerAttribute("shoe", playerStats(playerName))
 }
 
 const teamColors = (teamName) => {
@@ -165,3 +165,4 @@ console.log('away colors', teamColors('away'))
 console.log('team names', teamNames())
 console.log('playerNumbers', playerNumbers('home'))
 console.log('playerNumbers', playerNumbers('away'))
+console.log('playerStats', playerStats('Brendan Haywood'))
