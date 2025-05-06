@@ -158,27 +158,29 @@ const playerNumbers = (teamName) => {
     return jerseyNumbers
 }
 
-const shoeSizes = () => {
-    const sizes = []
+const allStats = (stat) => {
+    const stats = []
     for (const player in allPlayers) {
-        sizes.push(Number.parseInt(allPlayers[player].shoe))
+        stats.push(Number.parseInt(allPlayers[player][stat]))
     }
-    console.log('shoeSizes', sizes)
-    return sizes
+    console.log('shoestats', stats)
+    return stats
 }
 
-const maxShoeSize = () => {
-    return Math.max(...shoeSizes())
+const maxStat = (stat) => {
+    return Math.max(...allStats(stat))
 }
 
 const bigShoeRebounds = () => {
-    const maxShoe = maxShoeSize()
+    const maxShoe = maxStat('shoe')
     for (const player in allPlayers) {
         if (allPlayers[player].shoe === maxShoe) {
             return allPlayers[player].rebounds
         }
     }
 }
+
+// const mostPointsScored = 
 
 console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
