@@ -158,10 +158,10 @@ const playerNumbers = (teamName) => {
     return jerseyNumbers
 }
 
-const allStats = (stat) => {
+const allStats = (stat, teamToSearch = allPlayers) => {
     const stats = []
-    for (const player in allPlayers) {
-        stats.push(Number.parseInt(allPlayers[player][stat]))
+    for (const player in teamToSearch) {
+        stats.push(Number.parseInt(teamToSearch[player][stat]))
     }
     console.log('stats', stats)
     return stats
@@ -189,6 +189,12 @@ const mostPointsScored = () => {
     return playerWithMax('points')
 }
 
+const winningTeam = () => {
+    const homePoints = Object.values(homeTeam.players).reduce((sum, player) => sum + player.points, 0);
+    const awayPoints = Object.values(awayTeam.players).reduce((sum, player) => sum + player.points, 0);
+    return homePoints > awayPoints ? "Home!" : "Away!";
+}
+
 console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
 console.log('home colors', teamColors('home'))
@@ -199,3 +205,4 @@ console.log('playerNumbers', playerNumbers('away'))
 console.log('playerStats', playerStats('Brendan Haywood'))
 console.log("bigShoeRebounds", bigShoeRebounds())
 console.log('most points', mostPointsScored())
+console.log('winning team', winningTeam())
