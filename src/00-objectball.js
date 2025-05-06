@@ -117,6 +117,10 @@ const gameObject = () => {
     }
 }
 
+const teamNames = () => {
+    return gameObject().keys()
+}
+
 const getTeam = (teamName) => {
     return gameObject()[teamName]
 }
@@ -150,3 +154,4 @@ console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
 console.log('home colors', teamColors('home'))
 console.log('away colors', teamColors('away'))
+console.log('team names', teamNames())
