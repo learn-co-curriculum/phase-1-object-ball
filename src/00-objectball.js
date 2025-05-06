@@ -118,7 +118,7 @@ const gameObject = () => {
 }
 
 const teamNames = () => {
-    return gameObject().keys()
+    return Object.keys(gameObject())
 }
 
 const getTeam = (teamName) => {
