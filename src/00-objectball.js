@@ -195,6 +195,18 @@ const winningTeam = () => {
     return homePoints > awayPoints ? "Home!" : "Away!";
 }
 
+const playerWithLongestName = () => {
+    let longestNameNum = 0;
+    let longestNamePlayer;
+    for (const player in allPlayers) {
+        if (player.length > longestNameNum) {
+            longestNameNum = player.length
+            longestNamePlayer = player
+        }
+    }
+    return longestNamePlayer
+}
+
 console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
 console.log('home colors', teamColors('home'))
@@ -206,3 +218,4 @@ console.log('playerStats', playerStats('Brendan Haywood'))
 console.log("bigShoeRebounds", bigShoeRebounds())
 console.log('most points', mostPointsScored())
 console.log('winning team', winningTeam())
+console.log('longest name', playerWithLongestName())
