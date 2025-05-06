@@ -207,6 +207,11 @@ const playerWithLongestName = () => {
     return longestNamePlayer
 }
 
+const doesLongNameStealATon = () => {
+    const maxSteals = getMaxStat('steals')
+    return getPlayerAttribute('steals', allPlayers[playerWithLongestName()]) === maxSteals ? true : false
+}
+
 console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
 console.log('home colors', teamColors('home'))
@@ -219,3 +224,4 @@ console.log("bigShoeRebounds", bigShoeRebounds())
 console.log('most points', mostPointsScored())
 console.log('winning team', winningTeam())
 console.log('longest name', playerWithLongestName())
+console.log('longest name steals a ton', doesLongNameStealATon())
