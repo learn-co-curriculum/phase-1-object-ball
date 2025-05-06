@@ -150,8 +150,18 @@ const teamColors = (teamName) => {
     return getTeam(teamName).colors
 }
 
+const playerNumbers = (teamName) => {
+    const jerseyNumbers = [];
+    for (const player in getTeam(teamName).players) {
+        jerseyNumbers.push(allPlayers[player].number)
+    }
+    return jerseyNumbers
+}
+
 console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
 console.log('home colors', teamColors('home'))
 console.log('away colors', teamColors('away'))
 console.log('team names', teamNames())
+console.log('playerNumbers', playerNumbers('home'))
+console.log('playerNumbers', playerNumbers('away'))
