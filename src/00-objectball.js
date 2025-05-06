@@ -158,6 +158,28 @@ const playerNumbers = (teamName) => {
     return jerseyNumbers
 }
 
+const shoeSizes = () => {
+    const sizes = []
+    for (const player in allPlayers) {
+        sizes.push(Number.parseInt(allPlayers[player].shoe))
+    }
+    console.log('shoeSizes', sizes)
+    return sizes
+}
+
+const maxShoeSize = () => {
+    return Math.max(...shoeSizes())
+}
+
+const bigShoeRebounds = () => {
+    const maxShoe = maxShoeSize()
+    for (const player in allPlayers) {
+        if (allPlayers[player].shoe === maxShoe) {
+            return allPlayers[player].rebounds
+        }
+    }
+}
+
 console.log("Brendan Haywood points: ", numPointsScored("Brendan Haywood"))
 console.log("Brendan Haywood shoes: ", shoeSize("Brendan Haywood"))
 console.log('home colors', teamColors('home'))
@@ -166,3 +188,4 @@ console.log('team names', teamNames())
 console.log('playerNumbers', playerNumbers('home'))
 console.log('playerNumbers', playerNumbers('away'))
 console.log('playerStats', playerStats('Brendan Haywood'))
+console.log("bigShoeRebounds", bigShoeRebounds())
