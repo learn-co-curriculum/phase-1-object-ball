@@ -116,12 +116,12 @@ const gameObject = () => {
 }
 
 const game = gameObject()
-const homeTeamName = game["home"]["teamName"]
-const awayTeamName = game["away"]["teamName"]
+const homeTeamName = game.home.teamName
+const awayTeamName = game.away.teamName
 
 const allPlayers = () => {
-  const homePlayers = game["home"]["players"]
-  const awayPlayers = game["away"]["players"]
+  const homePlayers = game.home.players
+  const awayPlayers = game.away.players
   return {...homePlayers, ...awayPlayers}
 }
 
@@ -133,9 +133,9 @@ const shoeSize = (playerName) => playerStats(playerName)["shoe"]
 
 const teamColors = (teamName) => {
   if (teamName === homeTeamName) {
-    return Object.values(game["home"]["colors"])
+    return Object.values(game.home.colors)
   } else if (teamName === awayTeamName) {
-    return Object.values(game["away"]["colors"])
+    return Object.values(game.away.colors)
   }
 }
 
@@ -151,8 +151,14 @@ const playerNumbers = (teamName) => {
   }
 }
 
+const bigShoeRebounds = () => {
+  // First, find the player with the largest shoe size
+  // Then, return that player's number of rebounds
+}
+
 console.log("Points:", numPointsScored("Brendan Haywood"))
 console.log("Shoe Size:", shoeSize("Jeff Adrien"))
 console.log("Team Colors:", teamColors("Charlotte Hornets"))
 console.log("Team Names:", teamNames())
 console.log("Player Numbers:", playerNumbers("Brooklyn Nets"))
+console.log("Player Stats", playerStats("Mason Plumlee"))
