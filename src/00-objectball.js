@@ -137,9 +137,15 @@ const shoeSize = (playerName) => {
   return playerStats(playerName)["shoe"]
 }
 
-const teamColors = (teamName) => {
-  let object = gameObject()
-  return (object[teamName] = [colors])
+const teamColors = (whichTeam) => {
+  let game = gameObject()
+  let homeTeam = game["home"]["teamName"]
+  let awayTeam = game["away"]["teamName"]
+  if (whichTeam === homeTeam) {
+    return Object.values(gameObject()["home"]["colors"])
+  } else if (whichTeam === awayTeam) {
+    return Object.values(gameObject()["away"]["colors"])
+  }
 }
 
 console.log("Home Team:", homeTeamName())
