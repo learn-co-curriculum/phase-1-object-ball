@@ -115,40 +115,34 @@ const gameObject = () => {
   }
 }
 
+const game = gameObject()
+const homeTeamName = game["home"]["teamName"]
+const awayTeamName = game["away"]["teamName"]
+
 const allPlayers = () => {
-  let game = gameObject()
   const homePlayers = game["home"]["players"]
   const awayPlayers = game["away"]["players"]
   return {...homePlayers, ...awayPlayers}
 }
 
-const homeTeamName = () => {
-  let object = gameObject()
-  return object["home"]["teamName"]
-}
-
 const playerStats = (playerName) => allPlayers()[playerName]
 
-const numPointsScored = (playerName) => {
-  return playerStats(playerName)["points"]
-}
+const numPointsScored = (playerName) => playerStats(playerName)["points"]
 
-const shoeSize = (playerName) => {
-  return playerStats(playerName)["shoe"]
-}
+const shoeSize = (playerName) => playerStats(playerName)["shoe"]
 
 const teamColors = (whichTeam) => {
-  let game = gameObject()
-  let homeTeam = game["home"]["teamName"]
-  let awayTeam = game["away"]["teamName"]
   if (whichTeam === homeTeam) {
-    return Object.values(gameObject()["home"]["colors"])
+    return Object.values(game["home"]["colors"])
   } else if (whichTeam === awayTeam) {
-    return Object.values(gameObject()["away"]["colors"])
+    return Object.values(game["away"]["colors"])
   }
 }
 
-console.log("Home Team:", homeTeamName())
-console.log(numPointsScored("Brendan Haywood"))
-console.log(shoeSize("Jeff Adrien"))
-console.log(teamColors("Charlotte Hornets"))
+const teamNames = () => [homeTeam, awayTeam]
+
+console.log("Points:", numPointsScored("Brendan Haywood"))
+console.log("Shoe Size:", shoeSize("Jeff Adrien"))
+console.log("Team Colors:", teamColors("Charlotte Hornets"))
+console.log("Team Names:", teamNames())
+// console.log("Player Numbers:", playerNumbers("Brooklyn Nets"))
