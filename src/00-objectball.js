@@ -115,53 +115,16 @@ const gameObject = () => {
   }
 }
 
-const game = gameObject()
-const homeTeamName = game.home.teamName
-const awayTeamName = game.away.teamName
-
-const allPlayers = () => {
-  const homePlayers = game.home.players
-  const awayPlayers = game.away.players
-  return {...homePlayers, ...awayPlayers}
+const homeTeamName = () => {
+  return gameObject()["home"]["teamName"]
 }
 
-const playerStats = (playerName) => allPlayers()[playerName]
-const numPointsScored = (playerName) => playerStats(playerName)["points"]
-const shoeSize = (playerName) => playerStats(playerName)["shoe"]
-const playerRebounds = (playerName) => playerStats(playerName)["rebounds"]
-
-const teamColors = (teamName) => {
-  if (teamName === homeTeamName) {
-    return Object.values(game.home.colors)
-  } else if (teamName === awayTeamName) {
-    return Object.values(game.away.colors)
-  }
+const awayTeamName = () => {
+  return gameObject()["away"]["teamName"]
 }
 
-const teamNames = () => [homeTeamName, awayTeamName]
+const homePlayers = gameObject()["home"]["players"]
+const awayPlayers = gameObject()["away"]["players"]
+const allPlayerStats = {...homePlayers, ...awayPlayers}
 
-const playerNumbers = (teamName) => {
-  const homePlayers = game.home.players
-  const awayPlayers = game.away.players
-  if (teamName === homeTeamName) {
-    return Object.values(homePlayers).map((player) => player.number)
-  } else if (teamName === awayTeamName) {
-    return Object.values(awayPlayers).map((player) => player.number)
-  }
-}
-
-const bigShoeRebounds = () => {
-  shoeSize()
-}
-
-// Find player with largest shoe size
-// Iterate through array of players shoe sizes
-//
-// return number of rebounds for that player
-
-// console.log("Points:", numPointsScored("Brendan Haywood"))
-// console.log("Shoe Size:", shoeSize("Jeff Adrien"))
-// console.log("Team Colors:", teamColors("Charlotte Hornets"))
-// console.log("Team Names:", teamNames())
-// console.log("Player Numbers:", playerNumbers("Brooklyn Nets"))
-// console.log("Player Stats", playerStats("Mason Plumlee"))
+const numPointsScored = () => {}
