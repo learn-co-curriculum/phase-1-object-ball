@@ -126,10 +126,9 @@ const allPlayers = () => {
 }
 
 const playerStats = (playerName) => allPlayers()[playerName]
-
 const numPointsScored = (playerName) => playerStats(playerName)["points"]
-
 const shoeSize = (playerName) => playerStats(playerName)["shoe"]
+const playerRebounds = (playerName) => playerStats(playerName)["rebounds"]
 
 const teamColors = (teamName) => {
   if (teamName === homeTeamName) {
@@ -152,13 +151,17 @@ const playerNumbers = (teamName) => {
 }
 
 const bigShoeRebounds = () => {
-  // First, find the player with the largest shoe size
-  // Then, return that player's number of rebounds
+  shoeSize()
 }
 
-console.log("Points:", numPointsScored("Brendan Haywood"))
-console.log("Shoe Size:", shoeSize("Jeff Adrien"))
-console.log("Team Colors:", teamColors("Charlotte Hornets"))
-console.log("Team Names:", teamNames())
-console.log("Player Numbers:", playerNumbers("Brooklyn Nets"))
-console.log("Player Stats", playerStats("Mason Plumlee"))
+// Find player with largest shoe size
+// Iterate through array of players shoe sizes
+//
+// return number of rebounds for that player
+
+// console.log("Points:", numPointsScored("Brendan Haywood"))
+// console.log("Shoe Size:", shoeSize("Jeff Adrien"))
+// console.log("Team Colors:", teamColors("Charlotte Hornets"))
+// console.log("Team Names:", teamNames())
+// console.log("Player Numbers:", playerNumbers("Brooklyn Nets"))
+// console.log("Player Stats", playerStats("Mason Plumlee"))
