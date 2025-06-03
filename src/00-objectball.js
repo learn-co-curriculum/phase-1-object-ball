@@ -183,12 +183,3 @@ const mostPointsScored = () => {
   }
   return playerName
 }
-
-console.log("Number Points Scored: ", numPointsScored("Alan Anderson"))
-console.log("Shoe Size: ", shoeSize("Alan Anderson"))
-console.log("Team Colors: ", teamColors("Charlotte Hornets"))
-console.log("Team Names: ", teamNames())
-console.log("Player Numbers: ", playerNumbers("Brooklyn Nets"))
-console.log("Player Stats: ", playerStats("Alan Anderson"))
-console.log("Big Shoe Rebound: ", bigShoeRebounds())
-console.log("Player with Highest Points: ", mostPointsScored())
