@@ -127,4 +127,12 @@ const homePlayers = gameObject()["home"]["players"]
 const awayPlayers = gameObject()["away"]["players"]
 const allPlayerStats = {...homePlayers, ...awayPlayers}
 
-const numPointsScored = () => {}
+const numPointsScored = (playerName) => allPlayerStats[playerName]["points"]
+const shoeSize = (playerName) => allPlayerStats[playerName]["shoe"]
+const teamNames = () => [gameObject().home.teamName, gameObject().away.teamName]
+const playerStats = (playerName) => allPlayerStats[playerName]
+
+console.log("Number Points Scored: ", numPointsScored("Alan Anderson"))
+console.log("Shoe Size: ", shoeSize("Alan Anderson"))
+console.log("Team Names: ", teamNames())
+console.log("Player Stats: ", playerStats("Alan Anderson"))
