@@ -136,15 +136,13 @@ const teamNames = () => [game["home"]["teamName"], game["away"]["teamName"]]
 
 const playerNumbers = (teamName) => {
   if (teamName === game["away"]["teamName"]) {
-    const awayNumbers = Object.values(awayPlayers).map(
+    return (awayNumbers = Object.values(awayPlayers).map(
       (numbers) => numbers.number
-    )
-    return awayNumbers
+    ))
   } else if (teamName === game["home"]["teamName"]) {
-    const homeNumbers = Object.values(homePlayers).map(
+    return (homeNumbers = Object.values(homePlayers).map(
       (numbers) => numbers.number
-    )
-    return homeNumbers
+    ))
   }
 }
 
