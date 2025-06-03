@@ -134,10 +134,24 @@ const teamColors = (teamName) => {
 
 const teamNames = () => [game["home"]["teamName"], game["away"]["teamName"]]
 
+const playerNumbers = (teamName) => {
+  if (teamName === game["away"]["teamName"]) {
+    const awayValues = Object.values(awayPlayers)
+    const awayNumbers = awayValues.map((numbers) => numbers.number)
+    return awayNumbers
+  } else if (teamName === game["home"]["teamName"]) {
+    const homeValues = Object.values(homePlayers)
+    const homeNumbers = homeValues.map((numbers) => numbers.number)
+    return homeNumbers
+  }
+}
+playerNumbers()
+
 const playerStats = (playerName) => allPlayerStats[playerName]
 
 console.log("Number Points Scored: ", numPointsScored("Alan Anderson"))
 console.log("Shoe Size: ", shoeSize("Alan Anderson"))
 console.log("Team Colors: ", teamColors("Charlotte Hornets"))
 console.log("Team Names: ", teamNames())
+console.log("Player Numbers: ", playerNumbers("Charlotte Hornets"))
 console.log("Player Stats: ", playerStats("Alan Anderson"))
