@@ -114,25 +114,30 @@ const gameObject = () => {
     },
   }
 }
+const game = gameObject()
 
-const homeTeamName = () => {
-  return gameObject()["home"]["teamName"]
-}
-
-const awayTeamName = () => {
-  return gameObject()["away"]["teamName"]
-}
-
-const homePlayers = gameObject()["home"]["players"]
-const awayPlayers = gameObject()["away"]["players"]
+const homePlayers = game["home"]["players"]
+const awayPlayers = game["away"]["players"]
 const allPlayerStats = {...homePlayers, ...awayPlayers}
 
 const numPointsScored = (playerName) => allPlayerStats[playerName]["points"]
+
 const shoeSize = (playerName) => allPlayerStats[playerName]["shoe"]
-const teamNames = () => [gameObject().home.teamName, gameObject().away.teamName]
+
+const teamColors = (teamName) => {
+  if (teamName === game["away"]["teamName"]) {
+    return game["away"]["colors"]
+  } else {
+    return game["home"]["colors"]
+  }
+}
+
+const teamNames = () => [game["home"]["teamName"], game["away"]["teamName"]]
+
 const playerStats = (playerName) => allPlayerStats[playerName]
 
 console.log("Number Points Scored: ", numPointsScored("Alan Anderson"))
 console.log("Shoe Size: ", shoeSize("Alan Anderson"))
+console.log("Team Colors: ", teamColors("Charlotte Hornets"))
 console.log("Team Names: ", teamNames())
 console.log("Player Stats: ", playerStats("Alan Anderson"))
