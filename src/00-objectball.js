@@ -116,8 +116,14 @@ const gameObject = () => {
 }
 const game = gameObject()
 
-const homePlayers = game["home"]["players"]
-const awayPlayers = game["away"]["players"]
+const homeTeam = game["home"]
+const awayTeam = game["away"]
+
+const homeTeamName = homeTeam["teamName"]
+const awayTeamName = awayTeam["teamName"]
+
+const homePlayers = homeTeam["players"]
+const awayPlayers = awayTeam["players"]
 const allPlayerStats = {...homePlayers, ...awayPlayers}
 
 const numPointsScored = (playerName) => allPlayerStats[playerName]["points"]
@@ -125,21 +131,21 @@ const numPointsScored = (playerName) => allPlayerStats[playerName]["points"]
 const shoeSize = (playerName) => allPlayerStats[playerName]["shoe"]
 
 const teamColors = (teamName) => {
-  if (teamName === game["away"]["teamName"]) {
-    return game["away"]["colors"]
+  if (teamName === awayTeamName) {
+    return awayTeam["colors"]
   } else {
-    return game["home"]["colors"]
+    return homeTeam["colors"]
   }
 }
 
-const teamNames = () => [game["home"]["teamName"], game["away"]["teamName"]]
+const teamNames = () => [homeTeamName, awayTeamName]
 
 const playerNumbers = (teamName) => {
-  if (teamName === game["away"]["teamName"]) {
+  if (teamName === awayTeamName) {
     return (awayNumbers = Object.values(awayPlayers).map(
       (numbers) => numbers.number
     ))
-  } else if (teamName === game["home"]["teamName"]) {
+  } else if (teamName === homeTeamName) {
     return (homeNumbers = Object.values(homePlayers).map(
       (numbers) => numbers.number
     ))
@@ -147,6 +153,17 @@ const playerNumbers = (teamName) => {
 }
 
 const playerStats = (playerName) => allPlayerStats[playerName]
+
+const bigShoeRebounds = () => {
+  const allShoes = Object.values(allPlayerStats).map((shoes) => shoes.shoe)
+}
+
+console.log(Object.values(allPlayerStats).map((shoes) => shoes.shoe))
+
+// Get all players shoe sizes and add to an array
+// iterate through array and compare each shoe size to each other
+// Find Player with Largest Shoe Size
+// Return that Player's Number of Rebounds
 
 console.log("Number Points Scored: ", numPointsScored("Alan Anderson"))
 console.log("Shoe Size: ", shoeSize("Alan Anderson"))
