@@ -154,16 +154,35 @@ const playerNumbers = (teamName) => {
 
 const playerStats = (playerName) => allPlayerStats[playerName]
 
-const bigShoeRebounds = () => {
-  const allShoes = Object.values(allPlayerStats).map((shoes) => shoes.shoe)
+const playerWithLargestShoes = () => {
+  let playerName
+  let largestShoe = 0
+  for (const name in allPlayerStats) {
+    const stats = allPlayerStats[name]
+    const currentShoe = stats["shoe"]
+    if (currentShoe > largestShoe) {
+      largestShoe = currentShoe
+      playerName = name
+    }
+  }
+  return playerName
 }
 
-console.log(Object.values(allPlayerStats).map((shoes) => shoes.shoe))
+const bigShoeRebounds = () => playerStats(playerWithLargestShoes())["rebounds"]
 
-// Get all players shoe sizes and add to an array
-// iterate through array and compare each shoe size to each other
-// Find Player with Largest Shoe Size
-// Return that Player's Number of Rebounds
+const mostPointsScored = () => {
+  let playerName
+  let highestPoints = 0
+  for (const name in allPlayerStats) {
+    const stats = allPlayerStats[name]
+    const currentHighestPoints = stats["points"]
+    if (currentHighestPoints > highestPoints) {
+      highestPoints = currentHighestPoints
+      playerName = name
+    }
+  }
+  return playerName
+}
 
 console.log("Number Points Scored: ", numPointsScored("Alan Anderson"))
 console.log("Shoe Size: ", shoeSize("Alan Anderson"))
@@ -171,3 +190,5 @@ console.log("Team Colors: ", teamColors("Charlotte Hornets"))
 console.log("Team Names: ", teamNames())
 console.log("Player Numbers: ", playerNumbers("Brooklyn Nets"))
 console.log("Player Stats: ", playerStats("Alan Anderson"))
+console.log("Big Shoe Rebound: ", bigShoeRebounds())
+console.log("Player with Highest Points: ", mostPointsScored())
